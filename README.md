@@ -2,7 +2,7 @@
 
 一个纯前端、零依赖的交互式圣诞树网页。整页只有一个 `index.html`，不加载任何外部图片、字体或 CDN，断网也能正常播放。
 
-**在线演示**：https://chenyuan88.github.io/christmas-tree/
+**在线演示**：https://chenyuan88.github.io/
 
 ## 效果
 
@@ -15,11 +15,17 @@
 - 鼠标移动带来轻微视差，跟随手感更真实
 - 自适应桌面与手机，支持高分屏（devicePixelRatio）
 
+## 文件说明
+
+```
+index.html    整页（样式 + 绘制逻辑全部内联）
+```
+
+本项目同时镜像到主页站仓库 `chenyuan88.github.io`，由 GitHub Pages 自动发布；本仓库作为可单独引用的源码副本保留。
+
 ## 使用
 
 直接双击 `index.html` 用浏览器打开即可；或放到任意静态托管上访问。
-
-部署到 GitHub Pages 时，把 `index.html` 放到仓库根目录，仓库 Settings → Pages → Source 选 **GitHub Actions**（仓库内已带 `.github/workflows/pages.yml`，推送到 `main` 会自动构建发布）。
 
 ## 可调参数
 
@@ -35,12 +41,7 @@
 | 彩球颜色 | 顶部 `BAUBLE_COLORS` | 同上 |
 | 文字 | `.overlay` 里的 `h1` 与 `.sub` | 改文案、字号、字距 |
 
-## 结构
-
-```
-index.html                     整页（样式 + 绘制逻辑全部内联）
-.github/workflows/pages.yml    推送到 main 自动发布到 GitHub Pages
-```
+## 实现要点
 
 绘制使用 Canvas 2D 的叠加混合（`globalCompositeOperation = 'lighter'`），所有光点都是预渲染的径向渐变贴图，靠 `drawImage` 缩放复用，因此 2500 多个粒子仍然很轻。
 
